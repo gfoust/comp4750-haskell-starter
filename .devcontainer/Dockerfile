@@ -25,6 +25,9 @@ ENV PATH="/root/.ghcup/bin:/root/.cabal/bin:/root/.local/bin:${PATH}"
 
 RUN cabal update
 
-LABEL org.opencontainers.image.version="${GHC_VERSION}"
+LABEL haskell.ghc-version="${GHC_VERSION}" \
+      haskell.cabal-version="${CABAL_VERSION}" \
+      haskell.stack-version="${STACK_VERSION}" \
+      haskell.hls-version="${HLS_VERSION}"
 
 CMD ["sleep", "infinity"]
